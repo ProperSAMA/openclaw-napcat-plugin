@@ -79,7 +79,13 @@ test("react action targets the current inbound message and supports removal", as
         set: false,
       },
     }]);
-    assert.match(result.content[0].text, /"ok": true/);
+    assert.deepEqual(JSON.parse(result.content[0].text), {
+      ok: true,
+      messageId: "24680",
+      emoji: "👀",
+      emojiId: "128064",
+      removed: true,
+    });
   } finally {
     await close(server);
   }
